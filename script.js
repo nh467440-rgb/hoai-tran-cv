@@ -3,17 +3,17 @@
     bookora: {
       tech: 'React · ASP.NET Core Web API (.NET 8) · SQL Server',
       title: 'Sàn thương mại điện tử chuyên kinh doanh sách (Bookora)',
-      role: 'Trực tiếp phát triển giao diện & logic khách hàng (Chi tiết sản phẩm, Lịch sử đơn hàng, Thanh toán VietQR, Hủy đơn đa shop) và thực hiện kiểm thử chức năng + đối chiếu dữ liệu SQL Server.',
+      role: 'Thực hiện kiểm thử phần mềm (Software Tester): viết Test Case, kiểm thử chức năng, giao diện đa thiết bị và kiểm thử hồi quy cho các luồng đặt hàng, thanh toán và quản lý đơn.',
       features: [
-        'Trang chi tiết sản phẩm hỗ trợ biến thể 2 tầng (bản thường / bản đặc biệt), đánh giá & báo cáo.',
-        'Luồng đặt hàng đa gian hàng, áp dụng đồng thời Voucher Shop & Voucher Toàn Sàn.',
-        'Thanh toán COD & chuyển khoản VietQR kèm cơ chế giữ tiền ký quỹ 72 giờ trước khi quyết toán cho Seller.',
+        'Luồng xem chi tiết sản phẩm, phân loại biến thể 2 tầng và giỏ hàng đa gian hàng.',
+        'Quy trình đặt hàng áp dụng Voucher Shop & Voucher Toàn Sàn, hủy đơn đa shop.',
+        'Thanh toán COD & chuyển khoản VietQR kèm đối soát lịch sử đơn hàng.',
       ],
       testCases: [
         { id: 'TC_BK_01', name: 'Áp dụng đồng thời Voucher Shop và Voucher Toàn Sàn đủ điều kiện tối thiểu', result: 'Pass' },
         { id: 'TC_BK_02', name: 'Tách đơn hàng theo từng Shop khi giỏ hàng chứa sản phẩm từ nhiều người bán', result: 'Pass' },
-        { id: 'TC_BK_03', name: 'Kiểm tra trạng thái thanh toán VietQR & cập nhật tồn kho trong SQL Server', result: 'Pass' },
-        { id: 'TC_BK_04', name: 'Kiểm thử Responsive đa màn hình cho thẻ sản phẩm & giỏ hàng trên Chrome/Edge', result: 'Pass' },
+        { id: 'TC_BK_03', name: 'Kiểm tra trạng thái thanh toán VietQR & cập nhật dữ liệu đơn hàng', result: 'Pass' },
+        { id: 'TC_BK_04', name: 'Kiểm thử Responsive đa màn hình cho thẻ sản phẩm & giỏ hàng trên Chrome/Cốc Cốc', result: 'Pass' },
       ],
       demoUrl: 'https://bookora-ecommerce-fullstack.vercel.app',
       githubUrl: 'https://github.com/nh467440-rgb/bookora-ecommerce-fullstack',
@@ -21,10 +21,10 @@
     house88: {
       tech: 'ASP.NET Core 8 MVC · PostgreSQL / SQL Server',
       title: 'Website Quản lý và Cho thuê phòng trọ (House88)',
-      role: 'Điều phối nhóm, thiết kế CSDL quản lý phòng – khách thuê – chỉ số điện nước; phân tích tài liệu đặc tả yêu cầu (SRS) viết bộ Test Case, thực hiện UI Testing và lập Bug Report.',
+      role: 'Vai trò chính: Quản lý nhóm, trực tiếp xây dựng và chỉnh sửa giao diện các trang chính của hệ thống (tìm phòng, đặt cọc/hợp đồng, hóa đơn điện nước) kết hợp viết Test Case từ SRS, UI Testing và lập Bug Report.',
       features: [
-        'Tìm kiếm & lọc phòng trọ theo khu vực, loại hình, mức giá và từ khóa.',
-        'Luồng gửi yêu cầu thuê phòng, quét QR đặt cọc và duyệt yêu cầu phía Admin.',
+        'Trang chủ tìm kiếm & lọc phòng trọ theo khu vực, loại hình, mức giá và từ khóa.',
+        'Luồng gửi yêu cầu thuê phòng, quét QR đặt cọc và trang quản trị duyệt hợp đồng phía Admin.',
         'Cổng Khách Thuê theo dõi hợp đồng, hóa đơn điện nước hàng tháng và gửi yêu cầu sửa chữa.',
       ],
       testCases: [
@@ -38,7 +38,7 @@
     watch: {
       tech: 'ASP.NET · SQL Server',
       title: 'Website Bán đồng hồ trực tuyến',
-      role: 'Xây dựng chức năng danh mục sản phẩm, giỏ hàng & đơn hàng; áp dụng kỹ thuật Phân vùng tương đương & Giá trị biên để kiểm thử Input Validation trên các biểu mẫu và kiểm tra dữ liệu SQL.',
+      role: 'Vai trò chính: Quản lý dự án nhóm, trực tiếp xây dựng & chỉnh sửa trang danh mục sản phẩm, giỏ hàng và đặt hàng; đồng thời áp dụng Phân vùng tương đương & Giá trị biên để kiểm thử Input Validation và dữ liệu SQL.',
       features: [
         'Hiển thị danh mục đồng hồ theo thương hiệu, khoảng giá và thông số sản phẩm.',
         'Giỏ hàng, cập nhật số lượng theo tồn kho và luồng tạo đơn đặt hàng.',
@@ -87,7 +87,12 @@
     });
   }
 
-  // Copy buttons
+  // Copy buttons & Print CV button
+  const printBtn = document.getElementById('printBtn');
+  printBtn?.addEventListener('click', () => {
+    window.print();
+  });
+
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const val = btn.dataset.copy;
