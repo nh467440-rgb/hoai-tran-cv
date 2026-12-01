@@ -1,0 +1,5 @@
+# Không đẩy file gốc và file rác hệ thống lên GitHub
+*.docx
+ảnh chân dung.png
+.DS_Store
+Thumbs.db
